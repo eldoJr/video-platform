@@ -1,0 +1,63 @@
+@if (layout.sidebarMode() === 'drawer') {
+  <div class="backdrop" [class.backdrop--visible]="layout.drawerOpen()" (click)="layout.closeDrawer()"></div>
+}
+
+<aside
+  id="sidebar"
+  class="sidebar"
+  [class.sidebar--rail]="layout.sidebarMode() === 'rail'"
+  [class.sidebar--drawer]="layout.sidebarMode() === 'drawer'"
+  [class.sidebar--open]="layout.drawerOpen()"
+>
+  @if (layout.sidebarMode() === 'drawer') {
+    <div class="sidebar__top">
+      <button #closeButton class="icon-btn" type="button" aria-label="Close menu" (click)="layout.closeDrawer()">
+        <app-icon name="close" />
+      </button>
+      <app-brand />
+    </div>
+  }
+
+  <nav class="sidebar__nav" aria-label="Main">
+    @for (group of groups(); track $index) {
+      <div class="group">
+        @if (group.heading && layout.sidebarMode() !== 'rail') {
+          <h2 class="group__heading">{{ group.heading }}</h2>
+        }
+        @for (item of group.items; track item.path) {
+          <a
+            class="item"
+            [routerLink]="item.path"
+            routerLinkActive="item--active"
+            ariaCurrentWhenActive="page"
+            [routerLinkActiveOptions]="{ exact: item.path === '/' }"
+            (click)="onNavigate()"
+          >
+            <app-icon [name]="item.icon" />
+            <span class="item__label">{{ item.label }}</span>
+          </a>
+        }
+      </div>
+    }
+  </nav>
+
+  @if (layout.sidebarMode() !== 'rail') {
+    <nav class="sidebar__footer" aria-label="Secondary">
+      <div class="group">
+        @for (item of secondary; track item.path) {
+          <a
+            class="item"
+            [routerLink]="item.path"
+            routerLinkActive="item--active"
+            ariaCurrentWhenActive="page"
+            (click)="onNavigate()"
+          >
+            <app-icon [name]="item.icon" />
+            <span class="item__label">{{ item.label }}</span>
+          </a>
+        }
+      </div>
+      <p class="sidebar__legal">&copy; 2026 Video Platform</p>
+    </nav>
+  }
+</aside>

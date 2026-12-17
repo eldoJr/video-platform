@@ -1,0 +1,43 @@
+:host {
+  display: block;
+  min-height: 100dvh;
+}
+
+.skip-link {
+  position: fixed;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: var(--z-skip-link);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-medium);
+  background: var(--color-primary);
+  color: var(--color-background);
+  text-decoration: none;
+  transform: translateY(-200%);
+
+  &:focus {
+    transform: none;
+  }
+}
+
+.shell__body {
+  display: flex;
+  align-items: flex-start;
+}
+
+.shell__main {
+  flex: 1;
+  min-width: 0;
+  min-height: calc(100dvh - var(--header-h));
+  padding: var(--space-4);
+
+  &:focus {
+    outline: none;
+  }
+}
+
+@media (max-width: 639.98px) {
+  .shell__main {
+    padding: var(--space-3);
+  }
+}

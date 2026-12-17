@@ -1,0 +1,79 @@
+<header class="header" [class.header--search-open]="layout.searchOpen()">
+  <div class="header__start">
+    <button
+      id="menu-button"
+      class="icon-btn"
+      type="button"
+      aria-label="Main menu"
+      aria-controls="sidebar"
+      [attr.aria-expanded]="layout.menuExpanded()"
+      (click)="layout.toggleSidebar()"
+    >
+      <app-icon name="menu" />
+    </button>
+    <app-brand />
+  </div>
+
+  <div class="header__search">
+    <app-search-bar />
+  </div>
+
+  <div class="header__end">
+    <button
+      class="icon-btn header__search-toggle"
+      type="button"
+      aria-label="Open search"
+      (click)="layout.openSearch()"
+    >
+      <app-icon name="search" />
+    </button>
+
+    <a class="btn header__upload" routerLink="/upload">
+      <app-icon name="video" [size]="18" />
+      <span class="header__upload-label">Upload</span>
+    </a>
+
+    @if (auth.user(); as user) {
+      <a class="icon-btn" routerLink="/notifications" aria-label="Notifications">
+        <app-icon name="bell" />
+      </a>
+
+      <button
+        class="avatar"
+        type="button"
+        popovertarget="user-menu"
+        [attr.aria-label]="'Account menu for ' + user.name"
+      >
+        @if (user.avatarUrl) {
+          <img [src]="user.avatarUrl" alt="" width="32" height="32" />
+        } @else {
+          {{ initials() }}
+        }
+      </button>
+
+      <div #menu id="user-menu" class="menu" popover>
+        <div class="menu__identity">
+          <span class="menu__name">{{ user.name }}</span>
+          <span class="menu__email">{{ user.email }}</span>
+        </div>
+        <a class="menu__item" routerLink="/channel" (click)="menu.hidePopover()">
+          <app-icon name="user" [size]="18" /> Your channel
+        </a>
+        <a class="menu__item" routerLink="/settings" (click)="menu.hidePopover()">
+          <app-icon name="settings" [size]="18" /> Settings
+        </a>
+        <a class="menu__item" routerLink="/help" (click)="menu.hidePopover()">
+          <app-icon name="help" [size]="18" /> Help
+        </a>
+        <button class="menu__item" type="button" (click)="signOut(menu)">
+          <app-icon name="logout" [size]="18" /> Sign out
+        </button>
+      </div>
+    } @else {
+      <a class="btn btn--primary" routerLink="/sign-in">
+        <app-icon name="user" [size]="18" />
+        Sign in
+      </a>
+    }
+  </div>
+</header>

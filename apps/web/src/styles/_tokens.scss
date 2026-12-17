@@ -13,7 +13,8 @@
   --color-warning: #bb6f02;
 
   // Typography
-  --font-body: 'Porsche Next', 'Arial Narrow', Arial, 'Heiti SC', SimHei, sans-serif;
+  // Arial Narrow is dropped from the reference stack: without Porsche Next it renders cramped.
+  --font-body: 'Porsche Next', Arial, 'Helvetica Neue', 'Heiti SC', SimHei, sans-serif;
   --font-weight-regular: 400;
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
@@ -28,6 +29,11 @@
   --text-medium-lh: 24px;
   --text-small: 14px;
   --text-small-lh: 20px;
+  // Extensions below the reference scale, for captions and rail labels.
+  --text-x-small: 12px;
+  --text-x-small-lh: 16px;
+  --text-xx-small: 10px;
+  --text-xx-small-lh: 14px;
 
   // Spacing (4px base)
   --space-1: 4px;
@@ -42,6 +48,28 @@
   --radius-small: 4px;
   --radius-medium: 8px;
   --radius-large: 12px;
+
+  // Controls
+  --control-height: 36px;
+  --control-height-sm: 32px;
+  --control-height-xs: 28px;
+
+  // Layout
+  --header-h: 52px;
+  --sidebar-w: 216px;
+  --rail-w: 68px;
+  --drawer-w: 240px;
+  --menu-w: 240px;
+  --search-max-w: 560px;
+
+  // Stacking
+  --z-header: 20;
+  --z-backdrop: 30;
+  --z-drawer: 40;
+  --z-skip-link: 100;
+
+  // Overlay
+  --color-overlay: rgb(1 2 5 / 0.4);
 
   // Elevation
   --shadow-low: 0 3px 8px rgba(0, 0, 0, 0.15);

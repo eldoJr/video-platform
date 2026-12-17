@@ -1,0 +1,10 @@
+<a class="skip-link" href="#main" (click)="focusMain($event, main)">Skip to content</a>
+
+<app-header [attr.inert]="layout.drawerOpen() ? '' : null" />
+
+<div class="shell__body">
+  <app-sidebar />
+  <main #main id="main" class="shell__main" tabindex="-1" [attr.inert]="layout.drawerOpen() ? '' : null">
+    <router-outlet />
+  </main>
+</div>
