@@ -1,0 +1,52 @@
+// Design tokens, based on the Porsche Design System reference.
+// Porsche Next is a licensed font, so the stack falls back to Arial.
+
+:root {
+  // Color
+  --color-primary: #010205;
+  --color-background: #ffffff;
+  --color-surface: #eeeff2;
+  --color-text-muted: #6b6d70;
+  --color-border: #d8d8db;
+  --color-error: #cc1922;
+  --color-success: #188a42;
+  --color-warning: #bb6f02;
+
+  // Typography
+  --font-body: 'Porsche Next', 'Arial Narrow', Arial, 'Heiti SC', SimHei, sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --text-display-large: 62px;
+  --text-display-large-lh: 72px;
+  --text-heading-x-large: 36px;
+  --text-heading-x-large-lh: 44px;
+  --text-heading-medium: 24px;
+  --text-heading-medium-lh: 32px;
+  --text-medium: 16px;
+  --text-medium-lh: 24px;
+  --text-small: 14px;
+  --text-small-lh: 20px;
+
+  // Spacing (4px base)
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --space-7: 64px;
+
+  // Radius
+  --radius-small: 4px;
+  --radius-medium: 8px;
+  --radius-large: 12px;
+
+  // Elevation
+  --shadow-low: 0 3px 8px rgba(0, 0, 0, 0.15);
+
+  // Motion
+  --motion-short: 250ms;
+  --motion-curve: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
